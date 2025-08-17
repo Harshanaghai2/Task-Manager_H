@@ -1,0 +1,197 @@
+/* Background animation */
+@keyframes pulseBackground {
+  0%, 100% {
+    background-color: #121212;
+  }
+  50% {
+    background-color: #1a1a1a;
+  }
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #121212;
+  animation: pulseBackground 6s ease-in-out infinite;
+  color: #f1f1f1;
+  margin: 0;
+  padding: 0;
+}
+
+/* Main container */
+#container {
+  width: 90%;
+  max-width: 700px;
+  margin: 80px auto;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+  background: #1e1e1e;
+  padding: 25px;
+  min-height: 50vh; /* flexible height */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Heading */
+#container h1 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #ff8800;
+}
+
+/* Task input form */
+#container > form {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+#container > form > input {
+  flex: 1;
+  border: none;
+  outline: none;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 1rem;
+  background: #2a2a2a;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+#container > form > input:focus {
+  background: #333;
+  box-shadow: 0 0 0 2px #ff8800;
+}
+
+#add {
+  background: #ff8800;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+#add:hover {
+  background: #ff6600;
+}
+
+/* Filter buttons */
+#filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 10px 0;
+}
+
+#filters button {
+  background: #2a2a2a;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+#filters button:hover {
+  background: #444;
+}
+
+/* Active filter button (kept for JS logic) */
+.active {
+  background-color: greenyellow !important;
+  color: #000 !important;
+  font-weight: bold;
+}
+
+/* Todo container */
+#todos-Container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 45vh; /* scroll if too many tasks */
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* Single todo */
+.todo {
+  background: #2a2a2a;
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.3s ease, transform 0.2s ease;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.todo:hover {
+  background: #333;
+  transform: translateY(-2px);
+}
+
+.todo h3 {
+  margin: 0;
+  font-size: 1rem;
+  flex: 1;
+  color: #f1f1f1;
+}
+
+/* Buttons inside todo */
+.todo button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  margin-left: 10px;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+.todo .status {
+  color: #00c853; /* green */
+}
+
+.todo .status:hover {
+  color: #00e676;
+}
+
+.todo .delete {
+  color: #ff5252;
+}
+
+.todo .delete:hover {
+  color: #ff1744;
+}
+
+/* Clear buttons container */
+#clear {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* Both buttons styled the same */
+#clear-btn,
+#clear-completed-btn {
+  background: #ff4444;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+/* Hover effect */
+#clear-btn:hover,
+#clear-completed-btn:hover {
+  background: #ff2222;
+}
